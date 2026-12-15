@@ -114,8 +114,25 @@
             transform: translateY(1px) scale(0.985);
         }
     </style>
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1536189441727021');
+    fbq('track', 'PageView');
+    </script>
+    <!-- End Meta Pixel Code -->
 </head>
 <body class="flex items-center justify-center p-4 sm:p-6 text-white antialiased selection:bg-cyan-500 selection:text-slate-950">
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1536189441727021&ev=PageView&noscript=1"
+    /></noscript>
 
     <!-- Main Centered Card Container -->
     <main class="relative w-full max-w-[410px] promo-card rounded-[28px] border border-cyan-500/20 px-6 py-8 sm:px-8 sm:py-9 text-center overflow-hidden">
