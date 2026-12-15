@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOLO JI - Original App Download</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for crisp icons (Android, Shield, Bolt, Check) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Montserrat & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        cyanGlow: '#00d2ff',
+                        electricBlue: '#0066ff',
+                        deepBg: '#050a14',
+                        cardBg: '#0b1324',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 2.5s infinite linear',
+                    },
+                    keyframes: {
+                        shimmer: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(100%)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom ambient radial background & glow utilities (Pure Dark Blue & Cyan Theme) */
+        body {
+            background-color: #050a14;
+            background-image: 
+                radial-gradient(circle at 20% 15%, rgba(0, 210, 255, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 80% 85%, rgba(0, 102, 255, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, #0a162b 0%, #050a14 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphic Card Container */
+        .promo-card {
+            background: linear-gradient(165deg, rgba(13, 25, 48, 0.90) 0%, rgba(7, 14, 28, 0.95) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 
+                0 25px 60px -15px rgba(0, 0, 0, 0.9),
+                0 0 35px rgba(0, 210, 255, 0.12),
+                0 0 40px rgba(0, 102, 255, 0.12),
+                inset 0 1px 0 0 rgba(0, 210, 255, 0.18);
+        }
+
+        /* Top glowing highlight line on card edge */
+        .card-top-glow {
+            background: linear-gradient(90deg, transparent 0%, #0066ff 30%, #00d2ff 50%, #0066ff 70%, transparent 100%);
+            box-shadow: 0 0 18px rgba(0, 210, 255, 0.9), 0 0 26px rgba(0, 102, 255, 0.85);
+        }
+
+        /* Circular Emblem Outer Neon Ring */
+        .emblem-ring {
+            background: linear-gradient(135deg, #00d2ff 0%, #0080ff 50%, #00d2ff 100%);
+            box-shadow: 
+                0 0 30px rgba(0, 210, 255, 0.45),
+                0 0 42px rgba(0, 102, 255, 0.35);
+        }
+
+        /* Inner Emblem Dark Core */
+        .emblem-inner {
+            background: radial-gradient(circle at 50% 40%, #0d2142 0%, #050b18 85%);
+        }
+
+        /* Gradient Text for Brand & Timer */
+        .text-gradient-blue {
+            background: linear-gradient(90deg, #66e5ff 0%, #00d2ff 50%, #2b8cff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Primary CTA Button Gradient & Neon Glow */
+        .cta-btn {
+            background: linear-gradient(95deg, #00d2ff 0%, #0088ff 50%, #0055ee 100%);
+            box-shadow: 
+                0 10px 30px -5px rgba(0, 210, 255, 0.5),
+                0 8px 25px -5px rgba(0, 102, 255, 0.55),
+                inset 0 1px 1px rgba(255, 255, 255, 0.4);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px) scale(1.015);
+            box-shadow: 
+                0 14px 36px -4px rgba(0, 210, 255, 0.65),
+                0 12px 30px -4px rgba(0, 102, 255, 0.7),
+                inset 0 1px 1px rgba(255, 255, 255, 0.55);
+        }
+
+        .cta-btn:active {
+            transform: translateY(1px) scale(0.985);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6 text-white antialiased selection:bg-cyan-500 selection:text-slate-950">
+
+    <!-- Main Centered Card Container -->
+    <main class="relative w-full max-w-[410px] promo-card rounded-[28px] border border-cyan-500/20 px-6 py-8 sm:px-8 sm:py-9 text-center overflow-hidden">
+        
+        <!-- Top Center Accent Light Bar -->
+        <div class="card-top-glow absolute top-0 left-1/2 -translate-x-1/2 w-32 h-[3px] rounded-b-full"></div>
+
+        <!-- Subtle Ambient Corner Glows Inside Card -->
+        <div class="pointer-events-none absolute -top-20 -left-20 w-44 h-44 rounded-full bg-cyan-500/15 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-20 -right-20 w-44 h-44 rounded-full bg-blue-600/15 blur-3xl"></div>
+
+        <!-- 1. Clean Circular Glowing Logo Emblem (Strictly 'BOLO JI' Logo) -->
+        <div class="relative mx-auto mb-6 w-44 h-44 sm:w-48 sm:h-48 rounded-full p-[3px] emblem-ring flex items-center justify-center">
+            <div class="emblem-inner relative w-full h-full rounded-full flex items-center justify-center px-3 overflow-hidden shadow-inner">
+                <!-- Clean Brand Wordmark Logo -->
+                <span class="font-display font-black italic text-3xl sm:text-[34px] tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-white via-cyan-200 to-cyan-400 drop-shadow-[0_0_16px_rgba(0,210,255,0.65)] select-none">
+                    BOLO JI
+                </span>
+            </div>
+        </div>
+
+        <!-- 2. Prominent Rounded 'DOWNLOAD APK' CTA Button (Directly below logo) -->
+        <button id="downloadBtn" type="button" class="cta-btn group relative w-full rounded-2xl py-4 px-6 mb-6 flex items-center justify-center gap-3 overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-[#050a14]">
+            <!-- Subtle animated shine sweep -->
+            <span class="pointer-events-none absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:animate-shimmer"></span>
+            
+            <i class="fa-brands fa-android text-2xl sm:text-[26px] text-white drop-shadow"></i>
+            <span class="font-display font-black text-base sm:text-lg tracking-wider text-white uppercase">
+                DOWNLOAD APK
+            </span>
+        </button>
+
+        <!-- 3. 'LIVE NOW' Pill Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/35 shadow-[0_0_15px_rgba(0,210,255,0.2)] mb-4">
+            <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-400"></span>
+            </span>
+            <span class="font-display text-xs font-extrabold tracking-widest text-cyan-300 uppercase">
+                LIVE NOW
+            </span>
+        </div>
+
+        <!-- 4. Large Bold Main Heading -->
+        <h1 class="font-display font-black text-4xl sm:text-[42px] tracking-tight text-white leading-none mb-2 drop-shadow-[0_2px_16px_rgba(0,210,255,0.3)]">
+            BOLO JI
+        </h1>
+
+        <!-- 5. Active Members Counter -->
+        <p class="text-sm sm:text-[15px] text-slate-300 font-medium mb-5">
+            <span id="memberCount" class="font-bold text-white tracking-wide">70,311+</span>
+            <span class="text-slate-300/90"> active members</span>
+        </p>
+
+        <!-- 6. Feature Row -->
+        <div class="flex items-center justify-center gap-5 sm:gap-6 text-xs sm:text-sm font-semibold text-slate-100 mb-6">
+            <div class="flex items-center gap-1.5">
+                <i class="fa-solid fa-check text-cyan-400 text-sm drop-shadow-[0_0_6px_rgba(0,210,255,0.8)]"></i>
+                <span>100% Free</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <i class="fa-solid fa-bolt text-cyan-400 text-sm drop-shadow-[0_0_6px_rgba(0,210,255,0.8)]"></i>
+                <span>Instant Access</span>
+            </div>
+        </div>
+
+        <!-- 7. Countdown Box -->
+        <div class="w-full rounded-2xl bg-[#060d1c]/90 border border-cyan-500/25 py-3.5 px-4 shadow-inner flex items-center justify-center gap-2.5">
+            <span class="font-display text-xs sm:text-sm font-bold tracking-wider text-slate-200 uppercase">
+                OFFER ENDS IN:
+            </span>
+            <span id="countdownTimer" class="font-display text-lg sm:text-xl font-black tracking-wider text-gradient-blue tabular-nums">
+                14:37
+            </span>
+        </div>
+
+        <!-- 8. Bottom Trust Footer -->
+        <footer class="mt-6 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] sm:text-xs font-medium text-slate-400">
+            <span class="inline-flex items-center gap-1.5 text-slate-200 font-semibold">
+                <i class="fa-solid fa-shield-halved text-cyan-400"></i>
+                Verified Safe
+            </span>
+            <span class="text-cyan-500/60">•</span>
+            <span>Version 4.2.0</span>
+            <span class="text-cyan-500/60">•</span>
+            <span>18.6 MB</span>
+        </footer>
+    </main>
+
+    <!-- Interactive Download Feedback Toast / Modal -->
+    <div id="downloadToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm rounded-2xl bg-[#0a1529]/95 backdrop-blur-xl border border-cyan-400/40 p-4 shadow-[0_15px_40px_rgba(0,0,0,0.85),0_0_25px_rgba(0,210,255,0.28)] transition-all duration-300 opacity-0 translate-y-6 pointer-events-none">
+        <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shrink-0 shadow-lg">
+                <i id="toastIcon" class="fa-solid fa-circle-notch fa-spin text-white text-lg"></i>
+            </div>
+            <div class="flex-1 text-left">
+                <h3 id="toastTitle" class="font-display font-bold text-sm text-white">
+                    Preparing BOLO JI APK...
+                </h3>
+                <p id="toastSubtitle" class="text-xs text-slate-300 mt-0.5 leading-relaxed">
+                    Starting secure download (v4.2.0 • 18.6 MB)
+                </p>
+                <!-- Progress Bar -->
+                <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mt-2.5">
+                    <div id="toastProgress" class="h-full w-0 bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-700 ease-out rounded-full"></div>
+                </div>
+            </div>
+            <button id="closeToastBtn" type="button" aria-label="Close notification" class="text-slate-400 hover:text-white p-1">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ==========================================
+         * CONFIGURATION: EDIT YOUR APK DOWNLOAD URL
+         * ==========================================
+         */
+        const APK_DOWNLOAD_URL = "#"; // Replace "#" with your actual APK link e.g. "https://example.com/BoloJi-v4.2.0.apk"
+
+        /**
+         * 1. Live Countdown Timer (Starts at 14:37 as shown in screenshot)
+         */
+        (function initCountdown() {
+            const timerElement = document.getElementById('countdownTimer');
+            // 14 minutes and 37 seconds = 877 seconds
+            let totalSeconds = (14 * 60) + 37;
+
+            function updateDisplay() {
+                const minutes = Math.floor(totalSeconds / 60);
+                const seconds = totalSeconds % 60;
+                const formattedMin = String(minutes).padStart(2, '0');
+                const formattedSec = String(seconds).padStart(2, '0');
+                timerElement.textContent = `${formattedMin}:${formattedSec}`;
+            }
+
+            setInterval(() => {
+                if (totalSeconds > 0) {
+                    totalSeconds--;
+                } else {
+                    // Reset seamlessly if it hits zero to maintain urgency
+                    totalSeconds = (14 * 60) + 37;
+                }
+                updateDisplay();
+            }, 1000);
+        })();
+
+        /**
+         * 2. Subtle Live Active Members Increment Simulation
+         */
+        (function initLiveMembers() {
+            const memberElement = document.getElementById('memberCount');
+            let currentCount = 70311;
+
+            setInterval(() => {
+                // Randomly add 1 to 3 new members every few seconds
+                const increment = Math.floor(Math.random() * 3) + 1;
+                currentCount += increment;
+                memberElement.textContent = `${currentCount.toLocaleString('en-US')}+`;
+            }, 4200);
+        })();
+
+        /**
+         * 3. Interactive Download CTA Feedback & Redirect Handler
+         */
+        (function initDownloadHandler() {
+            const downloadBtn = document.getElementById('downloadBtn');
+            const toast = document.getElementById('downloadToast');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastSubtitle = document.getElementById('toastSubtitle');
+            const toastProgress = document.getElementById('toastProgress');
+            const closeToastBtn = document.getElementById('closeToastBtn');
+
+            let hideTimeout;
+
+            function showToast() {
+                clearTimeout(hideTimeout);
+
+                // Reset state
+                toastIcon.className = "fa-solid fa-circle-notch fa-spin text-white text-lg";
+                toastTitle.textContent = "Preparing BOLO JI APK...";
+                toastSubtitle.textContent = "Verifying package signature (18.6 MB)";
+                toastProgress.style.width = "15%";
+
+                // Reveal toast
+                toast.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none');
+                toast.classList.add('opacity-100', 'translate-y-0');
+
+                // Step 1: Progress update
+                setTimeout(() => {
+                    toastProgress.style.width = "65%";
+                    toastSubtitle.textContent = "Connecting to high-speed server...";
+                }, 650);
+
+                // Step 2: Complete & trigger download
+                setTimeout(() => {
+                    toastProgress.style.width = "100%";
+                    toastIcon.className = "fa-solid fa-check text-white text-lg";
+                    toastTitle.textContent = "Download Started!";
+                    toastSubtitle.textContent = "Check your browser downloads for BoloJi_v4.2.0.apk";
+
+                    // Trigger actual download if a real URL is configured
+                    if (APK_DOWNLOAD_URL && APK_DOWNLOAD_URL !== "#") {
+                        window.location.href = APK_DOWNLOAD_URL;
+                    }
+                }, 1450);
+
+                // Auto-hide after 5.5 seconds
+                hideTimeout = setTimeout(hideToast, 5500);
+            }
+
+            function hideToast() {
+                toast.classList.add('opacity-0', 'translate-y-6', 'pointer-events-none');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }
+
+            downloadBtn.addEventListener('click', showToast);
+            closeToastBtn.addEventListener('click', hideToast);
+        })();
+    </script>
+</body>
+</html>
