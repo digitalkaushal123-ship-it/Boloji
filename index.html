@@ -235,7 +235,7 @@
          * CONFIGURATION: EDIT YOUR APK DOWNLOAD URL
          * ==========================================
          */
-        const APK_DOWNLOAD_URL = "#"; // Replace "#" with your actual APK link e.g. "https://example.com/BoloJi-v4.2.0.apk"
+        const APK_DOWNLOAD_URL = "./bolo567%20(1).apk"; // APK stored in this repository
 
         /**
          * 1. Live Countdown Timer (Starts at 14:37 as shown in screenshot)
@@ -296,37 +296,22 @@
             function showToast() {
                 clearTimeout(hideTimeout);
 
-                // Reset state
-                toastIcon.className = "fa-solid fa-circle-notch fa-spin text-white text-lg";
-                toastTitle.textContent = "Preparing BOLO JI APK...";
-                toastSubtitle.textContent = "Verifying package signature (18.6 MB)";
-                toastProgress.style.width = "15%";
+                // Start the APK download immediately in the click gesture.
+                const downloadLink = document.createElement('a');
+                downloadLink.href = APK_DOWNLOAD_URL;
+                downloadLink.download = "BoloJi.apk";
+                downloadLink.style.display = "none";
+                document.body.appendChild(downloadLink);
+                downloadLink.click();
+                downloadLink.remove();
 
-                // Reveal toast
+                toastIcon.className = "fa-solid fa-check text-white text-lg";
+                toastTitle.textContent = "Download Started!";
+                toastSubtitle.textContent = "Bolo Ji APK • Check your browser downloads.";
+                toastProgress.style.width = "100%";
                 toast.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none');
                 toast.classList.add('opacity-100', 'translate-y-0');
-
-                // Step 1: Progress update
-                setTimeout(() => {
-                    toastProgress.style.width = "65%";
-                    toastSubtitle.textContent = "Connecting to high-speed server...";
-                }, 650);
-
-                // Step 2: Complete & trigger download
-                setTimeout(() => {
-                    toastProgress.style.width = "100%";
-                    toastIcon.className = "fa-solid fa-check text-white text-lg";
-                    toastTitle.textContent = "Download Started!";
-                    toastSubtitle.textContent = "Check your browser downloads for BoloJi_v4.2.0.apk";
-
-                    // Trigger actual download if a real URL is configured
-                    if (APK_DOWNLOAD_URL && APK_DOWNLOAD_URL !== "#") {
-                        window.location.href = APK_DOWNLOAD_URL;
-                    }
-                }, 1450);
-
-                // Auto-hide after 5.5 seconds
-                hideTimeout = setTimeout(hideToast, 5500);
+                hideTimeout = setTimeout(hideToast, 4000);
             }
 
             function hideToast() {
